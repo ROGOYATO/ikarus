@@ -39,6 +39,7 @@ function initDock() {
   const art = document.querySelector('.plane-art svg');
   const hero = document.querySelector('.hero');
   const bar = document.querySelector('.topbar');
+  const lastBtn = hero.querySelector('.actions .btn:last-child');
   if (!art || !hero) return;
   const slot = document.createElement('div');
   art.before(slot);
@@ -71,7 +72,12 @@ function initDock() {
     const W = vw < 640 ? 96 : 176;
     const ty = bar.offsetHeight + 10;
     const y0 = r.top + scrollY;
-    g = { x0: r.left, y0, w: r.width, tx: vw - 12 - W, ty, scale: W / r.width, start: Math.max(0, y0 - ty), range: Math.max(220, r.height * 0.9) };
+    // On phones the drawing sits under the hero's buttons: don't start shrinking before the last of them
+    // ("Ekibimiz") has gone under the top bar, so the aircraft always stays below it.
+    let start = Math.max(0, y0 - ty);
+    const k = lastBtn?.getBoundingClientRect();
+    if (k && k.bottom <= r.top) start = Math.max(start, k.bottom + scrollY - bar.offsetHeight);
+    g = { x0: r.left, y0, w: r.width, tx: vw - 12 - W, ty, scale: W / r.width, start, range: Math.max(220, r.height * 0.9) };
     g.end = g.start + g.range;
     slot.style.height = `${r.height}px`;
     Object.assign(art.style, { position: 'fixed', left: `${g.x0}px`, top: `${g.y0}px`, width: `${g.w}px` });
