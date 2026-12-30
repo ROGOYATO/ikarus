@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Illustrative mission: the UAV follows the route path, leaving a trail, and loops while the map is on screen.
 const LAP = 22000; // ms per lap
 
@@ -30,6 +31,9 @@ export function initMission(animate) {
   }
 
   let playing = true;
+  const label = () => {
+    btn.textContent = t(playing ? 'Duraklat' : 'Oynat');
+  };
   let visible = false;
   let k = 0;
   let last = 0;
@@ -49,9 +53,10 @@ export function initMission(animate) {
   btn.addEventListener('click', () => {
     playing = !playing;
     btn.setAttribute('aria-pressed', String(playing));
-    btn.textContent = playing ? 'Duraklat' : 'Oynat';
+    label();
     run();
   });
+  addEventListener('langchange', label);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     run();

@@ -19,3 +19,10 @@
 .planes-menu a[aria-current="page"]::before {
   content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--accent);
 }
+
+/* Language toggle (TR/EN) and the note on the Turkish-only report page. */
+.langbtn { font-weight: 600; font-size: 13.5px; letter-spacing: 0.06em; min-width: 44px; padding: 0 10px; }
+.lang-note {
+  margin: 0; padding: 8px 16px; text-align: center; font-size: 14px;
+  background: var(--sunken); color: var(--muted); border-bottom: 1px solid var(--line);
+}

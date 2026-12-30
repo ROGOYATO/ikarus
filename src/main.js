@@ -2,6 +2,7 @@ import './styles.css';
 import './planes.css';
 import { initTheme, initToc, initLightbox } from './shell.js';
 import { initPlanes } from './planes.js';
+import { initI18n } from './i18n.js';
 import { initBudget, initFlight, initCG } from './widgets/design.js';
 import { initPipeline, initAstar, initIbvs, initKamikaze, initPpm } from './widgets/autonomy.js';
 import { initComms, initYki, initBench, initChecklist } from './widgets/ops.js';
@@ -14,6 +15,7 @@ const safe = (name, fn) => {
   }
 };
 
+initI18n({ scope: document.querySelector('.topbar'), note: 'This technical report is available in Turkish only.' });
 initTheme();
 initPlanes();
 safe('toc', initToc);

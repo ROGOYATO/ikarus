@@ -4,6 +4,7 @@ import { initTheme } from './shell.js';
 import { initPlanes } from './planes.js';
 import { initFlight } from './flight.js';
 import { initMission } from './mission.js';
+import { initI18n, t } from './i18n.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -121,6 +122,7 @@ function initDock() {
     }
   }, { passive: true });
   addEventListener('resize', measure);
+  addEventListener('langchange', measure); // the hero's text, and so its buttons, change height
   document.fonts?.ready.then(measure);
   measure();
 }
@@ -241,12 +243,13 @@ function initModelLazy() {
       .then((m) => m.initModel())
       .catch((err) => {
         console.error('[model]', err);
-        box.querySelector('.model-hint').textContent = '3B model bu tarayıcıda açılamadı.';
+        box.querySelector('.model-hint').textContent = t('3B model bu tarayıcıda açılamadı.');
       });
   }, { rootMargin: '600px 0px' });
   io.observe(box);
 }
 
+initI18n();
 initTheme();
 initPlanes();
 initFlight(!reduced);
