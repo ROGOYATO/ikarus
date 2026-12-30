@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Condensed:wght@600;700&display=swap">
-<script>try{var t=localStorage.getItem('ikarus-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ikarus-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}try{var l=(location.search.match(/[?&]lang=(en|tr)\b/)||[])[1]||localStorage.getItem('ikarus-lang');if(!l)l=(navigator.languages||[navigator.language||'tr']).some(function(x){return /^tr\b/i.test(x)})?'tr':'en';if(l==='en'){document.documentElement.style.visibility='hidden';setTimeout(function(){document.documentElement.style.visibility=''},3000);}}catch(e){}</script>
 </head>
 <body>
 
@@ -18,7 +18,7 @@
   <div class="planes">
     <button class="iconbtn" id="planesBtn" aria-expanded="false" aria-controls="planesMenu">Uçaklarımız<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="planes-menu" id="planesMenu" hidden>
-      <a href="./"><b>Yeni uçağımız</b><span>Güncel · SUAS 2027</span></a>
+      <a href="./"><b>Yeni uçağımız</b><span>Güncel · SUAS 2027 · TEKNOFEST</span></a>
       <a href="ilk-ucak.html" aria-current="page"><b>İlk uçağımız</b><span>Sabit kanatlı savaşan İHA · 2026</span></a>
     </div>
   </div>
@@ -26,6 +26,7 @@
   <button class="iconbtn" id="tocBtn" aria-expanded="false" aria-controls="toc" aria-label="İçindekiler">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">İçindekiler</span>
   </button>
+  <button class="iconbtn langbtn" id="langBtn" type="button" lang="en" aria-label="English" title="Switch to English">EN</button>
   <button class="iconbtn" id="themeBtn" aria-label="Tema değiştir" title="Tema değiştir">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
   </button>
