@@ -52,7 +52,7 @@ Site: https://rogoyato.github.io/ikarus/
 - **3B model** (`#model`, `src/model3d.js`): teknik resim ölçüleriyle kurulmuş, döndürülebilir model. Uçağın geometrisi ve renkleri `src/aircraft3d.js` içindedir; iki 3B sahne de bunu kullanır.
 - **Hedeflerimiz** (`#hedef`): katılacağımız iki yarışma, SUAS 2027 (ABD) ve TEKNOFEST Savaşan İHA.
 - **Görev haritası** (`#gorev`, `src/mission.js`): temsili görevde rota, yasak bölgelerden kaçınma ve arama alanı taraması.
-- Sayılar (ağırlık, batarya, hız, uçuş süresi) tanıtım PDF'inden, uçağın geometrisi teknik resimden alınır; ilk uçağın değerleri yeni uçak için kullanılmaz. Takım kararı (Kasım 2026): seyir hızı 17 m/s, hedef kalkış ağırlığı 6 kg; teknik resimdeki 8 kg ve 20 m/s varsayımdır.
+- Sayılar (ağırlık, batarya, hız, uçuş süresi) tanıtım PDF'inden, uçağın geometrisi teknik resimden alınır; ilk uçağın değerleri yeni uçak için kullanılmaz. Takım kararı (Kasım 2026): seyir hızı 17 m/s, hedef kalkış ağırlığı 6 kg; uçuş süresi yaklaşık 25 dk (Ocak 2027, PDF'teki 35 dk yerine); teknik resimdeki 8 kg ve 20 m/s varsayımdır.
 - Henüz eklenmeyenler: güncel malzeme listesi, atölye fotoğrafları.
 
 ## Geliştirme
